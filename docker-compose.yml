@@ -1,0 +1,21 @@
+services:
+  mongo_db:
+    image: mongo:latest
+    container_name: mongo_url-shortener
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+
+  url_api:
+    build: .
+    container_name: app_url-shortener
+    ports:
+      - "3000:3000"
+    environment:
+      - MONGO_URI=mongodb://mongo_db:27017/urlshortener
+    depends_on:
+      - mongo_db
+
+volumes:
+  mongo_data:
